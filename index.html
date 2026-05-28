@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dino Break Tracker</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="tracker-panel" aria-label="Classroom expectation tracker">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Dino Break Tracker</p>
+            <h1>Earn 10 points for a break</h1>
+          </div>
+          <div class="student-field">
+            <label for="studentName">Student</label>
+            <input id="studentName" type="text" placeholder="Name">
+          </div>
+        </header>
+
+        <section class="score-board" aria-live="polite">
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue">0</span>
+            <small>/ 10</small>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>Exploring</span>
+              <span>Break</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="statusText">Tap an expectation when it happens. Each tap adds 2 points.</p>
+          </div>
+        </section>
+
+        <section class="expectations" aria-label="Expectations">
+          <button class="expectation-card" type="button" data-kind="Turn Taking" data-icon="egg">
+            <span class="dino-icon dino-egg" aria-hidden="true"></span>
+            <span>
+              <strong>Turn Taking</strong>
+              <small>Waits, shares, passes, or responds</small>
+            </span>
+            <b>+2</b>
+          </button>
+
+          <button class="expectation-card" type="button" data-kind="Positive Peer Interactions" data-icon="footprint">
+            <span class="dino-icon dino-footprint" aria-hidden="true"></span>
+            <span>
+              <strong>Positive Peer Interactions</strong>
+              <small>Kind words, helping, joining, or sharing space</small>
+            </span>
+            <b>+2</b>
+          </button>
+
+          <button class="expectation-card" type="button" data-kind="Activity Engagement" data-icon="leaf">
+            <span class="dino-icon dino-leaf" aria-hidden="true"></span>
+            <span>
+              <strong>Activity Engagement</strong>
+              <small>Starts, stays with, or finishes the activity</small>
+            </span>
+            <b>+2</b>
+          </button>
+        </section>
+
+        <section class="recent-panel" aria-label="Recent points">
+          <div class="panel-heading">
+            <h2>Recent Dino Tracks</h2>
+            <div class="actions">
+              <button class="icon-button" id="undoButton" type="button" aria-label="Undo last point" title="Undo last point">
+                &#8634;
+              </button>
+              <button class="icon-button" id="resetButton" type="button" aria-label="Reset tracker" title="Reset tracker">
+                &#8635;
+              </button>
+            </div>
+          </div>
+          <ol id="historyList" class="history-list"></ol>
+        </section>
+      </section>
+
+      <aside class="reward-panel" aria-label="Reward">
+        <div class="scene" id="rewardScene">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="cloud cloud-one" aria-hidden="true"></div>
+          <div class="cloud cloud-two" aria-hidden="true"></div>
+          <div class="volcano" aria-hidden="true"></div>
+          <div class="ground" aria-hidden="true"></div>
+          <div class="dinosaur" id="rewardDino" aria-hidden="true">
+            <div class="dino-tail"></div>
+            <div class="dino-body"></div>
+            <div class="dino-neck"></div>
+            <div class="dino-head">
+              <span class="dino-eye"></span>
+              <span class="dino-smile"></span>
+            </div>
+            <div class="dino-leg leg-one"></div>
+            <div class="dino-leg leg-two"></div>
+            <div class="dino-spikes"></div>
+          </div>
+          <div class="egg-stack" id="eggStack" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="reward-copy">
+          <p class="eyebrow">Reward</p>
+          <h2 id="rewardTitle">Dinosaur is hiding</h2>
+          <p id="rewardMessage">Reach 10 points and the dinosaur will pop out for a break.</p>
+          <button class="break-button" id="breakButton" type="button" hidden>Start Break</button>
+        </div>
+      </aside>
+    </main>
+
+    <div class="celebration" id="celebration" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle" hidden>
+      <div class="celebration-card">
+        <div class="mini-dino" aria-hidden="true"></div>
+        <h2 id="celebrationTitle">Break earned!</h2>
+        <p id="celebrationText">The dinosaur appeared. Great work reaching 10 points.</p>
+        <button id="closeCelebration" type="button">Keep Tracking</button>
+      </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+  </body>
+</html>
